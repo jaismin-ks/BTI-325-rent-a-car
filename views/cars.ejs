@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cars</title>
+    <link rel="stylesheet" href="/css/main.css" />
+</head>
+
+<body>
+    <div class="container mx-auto">
+        <!-- menu -->
+        <div class="navbar bg-base-100 my-6">
+            <div class="flex-1">
+                <a class="btn btn-ghost text-3xl" href="/cars">Rent a Car</a>
+            </div>
+            <div class="flex-none">
+                <a class="btn btn-neutral" href="/logout">Logout</a>
+            </div>
+        </div>
+
+        <!-- main content -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+            <% cars.forEach(car => { %>
+                <div class="card bg-base-100 w-full shadow-xl card-bordered transform transition hover:scale-105 hover:shadow-2xl">
+                    <figure class="h-48 overflow-hidden rounded-t-lg">
+                        <img src="<%= car.imageUrl %>" alt="<%= car.model %>" class="w-full h-full object-cover" />
+                    </figure>
+                    <div class="card-body space-y-2">
+                        <h2 class="card-title"><%= car.model %></h2>
+
+                        <% if (!car.user) { %>
+                            <p class="text-green-600 font-semibold">Available to book</p>
+                            <div class="card-actions justify-end">
+                                <a href="/book?carId=<%= car._id %>" class="btn btn-primary transition hover:bg-green-700">Book</a>
+                            </div>
+                        <% } else if (car.user._id.toString() === userId) { %>
+                            <p class="text-yellow-600 font-semibold">Return date: <%= car.returnDate %></p>
+                            <form action="/return" method="POST" class="card-actions justify-end">
+                                <input type="hidden" name="carId" value="<%= car._id %>">
+                                <button class="btn btn-warning transition hover:bg-yellow-600">Return</button>
+                            </form>
+                        <% } else { %>
+                            <p class="text-red-600 font-semibold">Unavailable until <%= car.returnDate %></p>
+                            <div class="card-actions justify-end">
+                                <button class="btn btn-disabled transition">Booked</button>
+                            </div>
+                        <% } %>
+
+                    </div>
+                </div>
+            <% }) %>
+        </div>
+
+    </div>
+</body>
+
+</html>

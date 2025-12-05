@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+
+<div class="hero min-h-screen" style="background-image: url('/img/carBackdrop.jpg'); background-size: cover; background-position: center;">
+  <div class="hero-overlay bg-opacity-20"></div>
+
+  <div class="hero-content w-full flex justify-center pt-20 px-4 lg:px-20">
+    <div id="login-card" class="card bg-base-100/80 w-full max-w-md shadow-2xl mx-auto opacity-0 scale-95 transform transition-all duration-700">
+
+      <div class="card-body">
+
+        <h1 class="text-2xl font-bold mb-6 text-center">Login</h1>
+
+        <form action="/login" method="POST" class="flex flex-col gap-2">
+
+          <label class="label">Email</label>
+          <input class="input input-bordered w-full validator" 
+                 type="email" 
+                 name="email" 
+                 required 
+                 placeholder="mail@site.com" />
+          <div class="validator-hint"></div>
+
+          <label class="label">Password</label>
+          <input type="password" 
+                 class="input input-bordered w-full validator" 
+                 name="password" 
+                 required 
+                 placeholder="Enter password" />
+          <div class="validator-hint"></div>
+
+          <% if (error) { %>
+            <p class="text-red-500"><%= error %></p>
+          <% } %>
+
+          <button class="btn btn-neutral mt-4">Login</button>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const card = document.getElementById('login-card');
+    card.classList.remove('opacity-0', 'scale-95');
+  });
+</script>
+
+</body>
+</html>
